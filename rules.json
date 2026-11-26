@@ -1,0 +1,250 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "upgradeScheme"
+    },
+    "condition": {
+      "urlFilter": "|http://",
+      "excludedRequestDomains": ["localhost", "127.0.0.1"],
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source",
+              "utm_medium",
+              "utm_campaign",
+              "utm_term",
+              "utm_content",
+              "fbclid",
+              "gclid",
+              "mc_cid",
+              "mc_eid",
+              "igshid",
+              "si"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "?",
+      "resourceTypes": ["main_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "google-analytics.com",
+        "googletagmanager.com",
+        "adservice.google.com",
+        "imasdk.googleapis.com",
+        "amazon-adsystem.com",
+        "taboola.com",
+        "outbrain.com",
+        "criteo.com",
+        "criteo.net",
+        "mgid.com",
+        "revcontent.com",
+        "scorecardresearch.com",
+        "quantserve.com",
+        "hotjar.com",
+        "mixpanel.com",
+        "connect.facebook.net",
+        "ads.facebook.com",
+        "pixel.facebook.com",
+        "ads.twitter.com",
+        "analytics.tiktok.com",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "openx.net",
+        "adnxs.com",
+        "casalemedia.com",
+        "indexww.com",
+        "bidswitch.net",
+        "media.net",
+        "sharethrough.com",
+        "33across.com",
+        "primis.tech",
+        "connatix.com",
+        "anyclip.com",
+        "teads.tv",
+        "vdo.ai",
+        "snigelweb.com",
+        "adngin.com"
+      ],
+      "resourceTypes": [
+        "script",
+        "image",
+        "xmlhttprequest",
+        "sub_frame",
+        "ping",
+        "stylesheet",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "popads.net",
+        "popcash.net",
+        "propellerads.com",
+        "adsterra.com",
+        "exoclick.com",
+        "juicyads.com",
+        "trafficjunky.net",
+        "admaven.com",
+        "hilltopads.net",
+        "clickadu.com",
+        "pushame.com",
+        "monetag.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "ping",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 3,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "1xbet.com",
+        "bet365.com",
+        "betway.com",
+        "parimatch.com",
+        "stake.com",
+        "mostbet.com",
+        "melbet.com",
+        "888casino.com",
+        "pornhub.com",
+        "xvideos.com",
+        "xnxx.com",
+        "xhamster.com",
+        "xhaccess.com",
+        "xhtotal.com",
+        "xhamster19.com",
+        "kamababa27.com",
+        "redtube.com",
+        "youporn.com",
+        "spankbang.com",
+        "eporner.com",
+        "hqporner.com",
+        "brazzers.com",
+        "faphouse.com",
+        "chaturbate.com",
+        "stripchat.com",
+        "bongacams.com",
+        "livejasmin.com",
+        "onlyfans.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "image",
+        "media",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 2,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "coinhive.com",
+        "coin-hive.com",
+        "cryptoloot.pro",
+        "minero.cc",
+        "webminepool.com",
+        "authedmine.com",
+        "jsecoin.com"
+      ],
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "websocket",
+        "other"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 4,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "regexFilter": "(porn|xxx|xvideos|xhamster|xhaccess|xhtotal|xnxx|kamababa|brazzers|redtube|youporn|spankbang|eporner|chaturbate|stripchat|faphouse|hentai|desisex|sexvideo|nudechat|livesex)",
+      "isUrlFilterCaseSensitive": false,
+      "resourceTypes": [
+        "main_frame",
+        "sub_frame",
+        "script",
+        "xmlhttprequest",
+        "media"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "addOrReplaceParams": [
+              { "key": "safe", "value": "active" }
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "urlFilter": "/search",
+      "requestDomains": ["google.com", "google.co.in"],
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

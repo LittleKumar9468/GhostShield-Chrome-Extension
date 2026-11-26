@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GhostShield</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 330px;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 10px 12px;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 7px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .badge-live {
+      font-size: 9.5px;
+      background: #064e3b;
+      color: #34d399;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+
+    .stat-card {
+      background: #1e293b;
+      padding: 7px;
+      border-radius: 7px;
+      text-align: center;
+      border: 1px solid #334155;
+    }
+
+    .stat-num {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f43f5e;
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+
+    .row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 6px 0 4px;
+    }
+
+    .section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 10.5px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .link-btn:hover {
+      color: #f8fafc;
+    }
+
+    .toggle-list {
+      background: #1e293b;
+      border-radius: 7px;
+      padding: 2px 9px;
+      border: 1px solid #334155;
+    }
+
+    .toggle-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid #283548;
+      font-size: 12px;
+    }
+
+    .toggle-item:last-child {
+      border-bottom: none;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 32px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #475569;
+      transition: 0.2s;
+      border-radius: 20px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 13px;
+      width: 13px;
+      left: 2px;
+      bottom: 2px;
+      background-color: white;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #10b981;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(15px);
+    }
+
+    .google-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 6px 9px;
+      max-height: 55px;
+      overflow-y: auto;
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+    }
+
+    .google-box ul {
+      list-style: none;
+    }
+
+    .google-box li {
+      padding: 2px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .empty-text {
+      color: #64748b;
+      font-style: italic;
+      font-size: 11px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 7px 6px;
+      border: none;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .btn-dark {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .btn-panic {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 8px;
+      font-size: 12px;
+    }
+
+    #statusMsg {
+      margin-top: 6px;
+      font-size: 11px;
+      text-align: center;
+      color: #34d399;
+      min-height: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span>🛡️</span>
+      <h1>GhostShield</h1>
+    </div>
+    <span class="badge-live">STRICT v2.1</span>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" id="adsCount">0</div>
+      <div class="stat-label">Ads & Trackers Blocked</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="tabsCount">0</div>
+      <div class="stat-label">Bad Tabs Killed</div>
+    </div>
+  </div>
+
+  <div class="row-header">
+    <span class="section-title">Protection Controls</span>
+    <button class="link-btn" id="resetStatsBtn">Reset Stats</button>
+  </div>
+
+  <div class="toggle-list">
+    <div class="toggle-item">
+      <span>Ads, Trackers & HTTPS</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-adBlock" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-item">
+      <span>Adult, Scam & Phishing Block</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-adultScamBlock" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-item">
+      <span>Floating Videos & Popups</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-blockFloating" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-item">
+      <span>Auto-Wipe on Tab Close</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-strictWipe" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-item">
+      <span>Camera, Mic & Location Lock</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-hardwareLock" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="toggle-item">
+      <span>Fingerprint, Clipboard & Pass</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle-privacyShield" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="row-header">
+    <span class="section-title">Tracked Google Logins</span>
+  </div>
+  <div class="google-box" id="googleLoginsList">
+    <div class="empty-text">No Google sign-ins tracked yet.</div>
+  </div>
+
+  <div class="actions">
+    <div class="btn-row">
+      <button class="btn btn-dark" id="killSessionBtn">🧹 Kill Session</button>
+      <button class="btn btn-secondary" id="googleAppsBtn">🔑 Google Apps</button>
+    </div>
+    <button class="btn btn-panic" id="panicBtn">🚨 RED PANIC (Wipe & Close All Tabs)</button>
+  </div>
+
+  <div id="statusMsg"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
